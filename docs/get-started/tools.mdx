@@ -1,0 +1,136 @@
+---
+title: "tscircuit Tools"
+description: "An overview of the user-facing tools in the tscircuit ecosystem"
+sidebar_position: 3
+---
+
+# tscircuit Tools
+
+The tscircuit ecosystem provides a range of user-facing tools for designing, previewing, and exporting circuits. This page gives a brief overview of each tool and links to more information.
+
+---
+
+## Online Editor
+
+**URL:** [tscircuit.com/editor](https://tscircuit.com/editor)
+
+The tscircuit online editor lets you write and preview circuits directly in your browser — no installation required. You can:
+
+- Write TSX circuit code with full syntax highlighting
+- Instantly preview schematics, PCB layouts, and 3D renders
+- Share circuits via a public URL
+- Browse community snippets for inspiration
+
+This is the recommended starting point for new users.
+
+---
+
+## CLI (`tsci`)
+
+**Package:** [`tscircuit`](https://www.npmjs.com/package/tscircuit)
+
+The `tsci` command-line interface lets you develop circuits locally. Install it with:
+
+```bash
+npm install -g tscircuit
+```
+
+Key commands:
+
+| Command | Description |
+|---------|-------------|
+| `tsci init` | Bootstrap a new circuit project |
+| `tsci dev` | Start a local development server with live preview |
+| `tsci build` | Build your circuit for export |
+| `tsci export` | Export to Gerber, BOM, or other formats |
+
+---
+
+## Runframe
+
+**Repository:** [tscircuit/runframe](https://github.com/tscircuit/runframe)
+
+Runframe is a local development runner that provides a browser-based preview for your circuit files. It is embedded in the CLI's `tsci dev` command and can also be used as a standalone React component in your own applications.
+
+Features:
+- Live-reloading schematic and PCB preview
+- Error overlay for circuit compilation issues
+- Supports all tscircuit output formats (schematic, PCB, 3D)
+
+---
+
+## PCB Viewer
+
+**Repository:** [tscircuit/pcb-viewer](https://github.com/tscircuit/pcb-viewer)
+
+The PCB viewer is a React component for rendering interactive PCB layouts. It is used inside the online editor and runframe, and can be embedded in any React application.
+
+```tsx
+import { PCBViewer } from "@tscircuit/pcb-viewer"
+
+<PCBViewer circuitJson={circuitJson} />
+```
+
+Features:
+- Interactive pan and zoom
+- Layer visibility toggles
+- Component hover highlighting
+- Measurement tools
+
+---
+
+## Autorouting
+
+**URL:** [autorouting.com](https://autorouting.com)
+
+**Repository:** [tscircuit/tscircuit-autorouter](https://github.com/tscircuit/tscircuit-autorouter)
+
+The tscircuit autorouter automatically generates PCB trace routes between component pads. It is used automatically when you render a circuit with traces, and can also be accessed as a standalone service at [autorouting.com](https://autorouting.com).
+
+---
+
+## Converters
+
+tscircuit provides several file format converters:
+
+| Tool | Repository | Description |
+|------|-----------|-------------|
+| **KiCad Converter** | [kicad-component-converter](https://github.com/tscircuit/kicad-component-converter) | Convert KiCad `.kicad_mod` and `.kicad_sym` files to tscircuit components |
+| **DSN Converter** | [dsn-converter](https://github.com/tscircuit/dsn-converter) | Convert Specctra DSN files (from KiCad, FreeRouting) to Circuit JSON |
+| **EasyEDA Converter** | [easyeda-converter](https://github.com/tscircuit/easyeda-converter) | Convert EasyEDA/LCSC component JSON to tscircuit footprints |
+| **Circuit JSON to Gerber** | [circuit-json-to-gerber](https://github.com/tscircuit/circuit-json-to-gerber) | Export Circuit JSON to Gerber files for PCB manufacturing |
+| **Circuit JSON to GLTF** | [circuit-json-to-gltf](https://github.com/tscircuit/circuit-json-to-gltf) | Export Circuit JSON to GLTF for 3D rendering |
+
+---
+
+## Core Library
+
+**Repository:** [tscircuit/core](https://github.com/tscircuit/core)
+
+The `@tscircuit/core` package is the heart of tscircuit. It processes TSX circuit components and produces **Circuit JSON** — a standardised intermediate format that all other tools consume.
+
+Install it in your project:
+
+```bash
+npm install @tscircuit/core
+```
+
+---
+
+## JLC Search
+
+**URL:** [jlcsearch.tscircuit.com](https://jlcsearch.tscircuit.com)
+
+**Repository:** [tscircuit/jlcsearch](https://github.com/tscircuit/jlcsearch)
+
+A searchable database of JLCPCB components with tscircuit-compatible footprint data. Use it to find components available for JLCPCB's SMT assembly service and get the correct footprint strings for your circuit.
+
+---
+
+## Circuit JSON
+
+**Repository:** [tscircuit/circuit-json](https://github.com/tscircuit/circuit-json)
+
+Circuit JSON is the intermediate representation used by all tscircuit tools. It describes a circuit as a list of typed JSON objects (components, pads, traces, nets, etc.) and is the format passed between the core library, viewers, autorouter, and exporters.
+
+You rarely need to work with Circuit JSON directly, but understanding it can help when building custom tooling or debugging rendering issues.
